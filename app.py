@@ -63,8 +63,8 @@ def init_db():
     # Bootstrap the first admin from environment variables, so no admin
     # credentials ever have to live in source code. Set ADMIN_EMAIL and
     # ADMIN_PASSWORD before starting the server (see README notes below).
-    admin_email=(os.environ.get("ADMIN_EMAIL") or "jeromejesta@gmail.com").strip().lower()
-    admin_pw=os.environ.get("ADMIN_PASSWORD") or "admin123"
+    admin_email=(os.environ.get("ADMIN_EMAIL") or "").strip().lower()
+    admin_pw=os.environ.get("ADMIN_PASSWORD") or ""
     if admin_email and admin_pw:
         existing=db.execute("SELECT * FROM users WHERE email=?",(admin_email,)).fetchone()
         if existing:
